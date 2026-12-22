@@ -1,4 +1,4 @@
-const CACHE='explore-knowledge-v10';
+const CACHE='explore-knowledge-v11';
 const FILES=['./','./index.html','./manifest.webmanifest','./app-icon.svg','./library.js'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting()));
