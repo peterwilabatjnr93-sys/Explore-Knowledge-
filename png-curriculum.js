@@ -46,4 +46,78 @@ function draw(){let q=document.getElementById('pngFind').value.toLowerCase(),a=b
 function openSubject(s){let t=topics[s]||['Introduction and key ideas','Important terms','PNG examples','Practical activities','Review questions','Further learning'],e=examples[s]||['A PNG learning example','Connect this topic to your school, family, community or local environment. Observe carefully and explain what you notice.','Key idea: describe → explain → apply → review','Identify a local example and explain why it matters.','Give one example from your community.','A good answer names a relevant example and explains it clearly.'];let box=document.getElementById('pngLesson');box.classList.remove('hidden');box.innerHTML='<button class="btn alt" id="pngBack">← Back to subjects</button><h2>'+s+' · Grade '+grade+'</h2><div class="cg">'+t.map((v,i)=>'<article class="cc"><b>Topic '+(i+1)+'</b><h3>'+v+'</h3><p class="small">Learn the key words, understand the idea, connect it to a PNG example and complete practice activities.</p></article>').join('')+'</div><hr><h3>🇵🇬 '+e[0]+'</h3>'+art(s)+'<p>'+e[1]+'</p><div class="formula">'+e[2]+'</div><p><b>Worked example:</b> '+e[3]+'</p><p><b>Try it:</b> '+e[4]+'</p><details><summary>Show answer and explanation</summary><p>'+e[5]+'</p></details><p class="small">Check the relevant grade syllabus and teacher guide for required learning outcomes.</p>';document.getElementById('pngBack').onclick=()=>box.classList.add('hidden');box.scrollIntoView({behavior:'smooth',block:'start'})}
 for(let g=1;g<=12;g++){let b=document.createElement('button');b.className='btn alt';b.textContent='Grade '+g;b.dataset.g=g;b.onclick=()=>choose(g);document.getElementById('pngGrades').append(b)}
 document.getElementById('pngFind').addEventListener('input',draw);choose(3);
+
+/* Expanded curriculum foundations and ownership credit */
+const moreTopics={
+'Language':['Listening with understanding','Speaking clearly and respectfully','Vocabulary and word meanings','Reading stories and information','Writing sentences and paragraphs','Local languages and multilingual communication'],
+'Arts':['Elements of art: line, shape, colour and texture','Drawing and painting','Pattern and design','Music, rhythm and movement','Drama, storytelling and performance','PNG arts, crafts and cultural expression'],
+'Character & Social Development':['Self-awareness and personal strengths','Respect, empathy and cooperation','Communication and conflict resolution','Decision-making and problem-solving','Leadership and responsibility','Goal-setting and personal growth'],
+'Industrial Arts':['Workshop safety and protective equipment','Tools, materials and their uses','Measuring, marking and planning','Designing and making simple products','Structures, mechanisms and maintenance','Evaluating quality and reducing waste'],
+'Christian & Citizenship Values Education':['Values, dignity and respect','Honesty and responsibility','Service and care for others','Peace, fairness and reconciliation','Citizenship and community participation','Respect for PNG cultural and religious diversity'],
+'Citizenship & Christian Values':['Respect and kindness','Honesty and keeping promises','Helping family and community','Rights, duties and responsibilities','Peaceful problem-solving','Caring for the environment'],
+'Advanced Mathematics':['Algebraic expressions and equations','Functions, graphs and transformations','Trigonometry and identities','Coordinate geometry','Sequences and series','Calculus: limits, differentiation and integration'],
+'General Mathematics':['Number, ratio and percentages','Measurement and geometry','Algebra and equations','Graphs and relationships','Statistics and probability','Financial mathematics'],
+'Legal Studies':['Law, rules and justice','Sources and purposes of law','Rights and responsibilities','Courts and legal processes','Customary law and PNG legal context','Applying law to case studies'],
+'Accounting':['Accounting concepts and principles','Recording transactions','Journals and ledgers','Trial balance and adjustments','Income statement and balance sheet','Cash flow, budgets and analysis'],
+'Economics':['Scarcity, choice and opportunity cost','Demand, supply and equilibrium','Consumers, producers and markets','Money, banking and inflation','Government, taxation and public services','PNG trade, employment and development'],
+'World Maps':['Continents and oceans','Equator, latitude and longitude','Hemispheres and directions','Map symbols, keys and scale','Physical and political maps','Using an atlas and digital maps'],
+'Personal Development':['Identity, strengths and self-esteem','Setting goals and managing time','Communication and active listening','Healthy choices and personal safety','Relationships, respect and boundaries','Resilience and seeking trusted help'],
+'Geology':['Earth layers and geological time','Minerals: properties and identification','Igneous, sedimentary and metamorphic rocks','Weathering, erosion and the rock cycle','Plate tectonics, earthquakes and volcanoes','PNG geology, resources and environmental care'],
+'ICT':['Digital devices and operating systems','Keyboard, mouse and accessibility skills','Documents, slides and spreadsheets','Files, folders and data organisation','Internet research, privacy and cyber safety','Algorithms, coding and networks'],
+'Motor Vehicles':['Types and purposes of vehicles','Main vehicle systems and components','Road signs and road safety','Basic maintenance checks','Fuel use and environmental impacts','Responsible passenger and pedestrian behaviour'],
+'Mechanical & Electrical':['Simple machines: levers, pulleys and gears','Forces, motion and mechanical advantage','Materials, tools and workshop safety','Electric circuits and circuit symbols','Conductors, insulators and electrical safety','Energy use, troubleshooting and maintenance'],
+'Animals':['Animal groups and classification','Mammals, birds, reptiles, amphibians and fish','Insects and other invertebrates','Animal needs, habitats and adaptations','Food chains and ecosystem roles','Animal welfare and PNG biodiversity'],
+'Plants':['Plant parts and their functions','Roots, stems, leaves and flowers','Photosynthesis and plant needs','Seeds, germination and growth','Pollination, fruits and seed dispersal','PNG crops, forests and plant conservation'],
+'Kids Learning':['Numbers, counting and number order','Addition and subtraction with objects','Shapes, colours and patterns','Alphabet sounds and letter recognition','Reading simple words and sentences','Time, money and everyday problem-solving'],
+'History':['Using oral history and historical evidence','Chronology, timelines and change','PNG communities and cultural heritage','Contact, colonial rule and social change','The road to independence and nationhood','Contemporary PNG and regional connections'],
+'Biology':['Cells, tissues, organs and systems','Nutrition, digestion and transport','Respiration, excretion and coordination','Reproduction, heredity and variation','Evolution, ecology and biodiversity','Conservation of PNG habitats and species'],
+'Chemistry':['Matter, particles and physical changes','Elements, compounds and mixtures','Atomic structure and periodic trends','Bonding and chemical formulae','Reaction types, equations and conservation of mass','Acids, bases, salts and everyday chemistry'],
+'Physics':['Physical quantities, units and measurement','Distance, displacement, speed and acceleration','Forces, momentum and Newton’s laws','Work, energy, power and machines','Waves, sound, light and optics','Electricity, magnetism and practical circuits'],
+'Business Studies':['Entrepreneurship and business opportunities','Business ownership and organisation','Market research and customer needs','Marketing, production and operations','Costs, revenue, profit and cash flow','Business ethics and sustainable enterprise'],
+'Physical Education':['Fundamental movement and coordination','Fitness components and training principles','Teamwork, rules and sportsmanship','Athletics, games and recreation','Warm-up, recovery and injury prevention','Personal fitness planning and evaluation'],
+'Agriculture':['Agricultural systems and food security','Soil profile, testing and improvement','Crop selection and garden layout','Propagation, planting and crop care','Pest management and safe tool use','Harvesting, storage and farm enterprise'],
+'Health':['Body systems and personal hygiene','Nutrition, food groups and food safety','Water, sanitation and disease prevention','Mental, emotional and social wellbeing','Safety, emergencies and first aid principles','Healthy relationships and informed choices'],
+'Social Science':['Culture, identity and social institutions','Community organisation and leadership','PNG government and citizenship','Population, settlement and migration','Economic activities and resource use','Environment, development and sustainability'],
+'English':['Listening, discussion and oral presentations','Reading comprehension and inference','Vocabulary, spelling and word classes','Grammar, punctuation and sentence structure','Writing narratives, reports and arguments','Research, referencing and communication']
+};
+Object.assign(topics,moreTopics);
+const foundations={
+'Mathematics':'Mathematics is the study of number, quantity, shape, patterns and relationships. Build number sense first, show each working step, check answers with estimation, and explain why a method works.',
+'English':'English develops communication through listening, speaking, reading and writing. Strong learning combines vocabulary, grammar, comprehension, clear organisation and evidence from texts.',
+'Language':'Language is a system of sounds, words, signs and rules used to share meaning. Learn to understand messages, express ideas, recognise patterns and respect the languages spoken in PNG.',
+'Science':'Science uses observation, questions, evidence and fair tests to explain the natural world. Record measurements carefully, change one variable at a time in a fair test and base conclusions on evidence.',
+'Biology':'Biology studies living organisms, from cells to ecosystems. Core ideas include structure and function, energy, reproduction, inheritance, adaptation and the interdependence of life.',
+'Chemistry':'Chemistry studies matter and how substances change. Learn particle models, atoms, elements, compounds, bonding, reactions and how to represent reactions with balanced equations.',
+'Physics':'Physics explains matter, motion, forces, energy, waves and electricity. Use units consistently, draw diagrams, identify known quantities and choose equations that match the situation.',
+'Geology':'Geology studies Earth materials, structure and processes through time. It helps explain rocks, minerals, landscapes, earthquakes, volcanoes and the responsible use of natural resources.',
+'Geography':'Geography studies places, environments and the relationships between people and places. Map skills, scale, direction, climate, landforms, population and sustainability are foundational.',
+'History':'History investigates the past using evidence such as oral accounts, documents, objects and photographs. Distinguish evidence from opinion and explain causes, consequences and change over time.',
+'Business Studies':'Business studies explains how people identify needs, organise resources, serve customers and manage enterprises. Understand planning, marketing, operations, records, costs, revenue and ethical decisions.',
+'ICT':'ICT is the safe and effective use of digital devices, information and communication systems. Core skills include creating files, managing data, evaluating online information and protecting privacy.',
+'Accounting':'Accounting records and communicates financial information. Learn the accounting equation, source documents, double-entry principles, ledgers, financial statements and budgets.',
+'Economics':'Economics studies choices when resources are limited. Key foundations are scarcity, opportunity cost, incentives, supply and demand, markets, money and the role of government.',
+'Physical Education':'Physical education develops movement skills, fitness, teamwork and lifelong healthy activity. Safe participation includes warm-ups, suitable technique, hydration and fair play.',
+'Agriculture':'Agriculture is the science and practice of growing crops and raising animals. Soil health, water, planting, crop care, harvesting, food security and sustainability are central.',
+'Health':'Health education builds knowledge and skills for physical, mental and social wellbeing. It includes hygiene, nutrition, prevention, safety, respectful relationships and informed choices.',
+'Social Science':'Social science explores people, communities, institutions and how societies change. It develops research, citizenship, cultural understanding and responsible decision-making.',
+'Arts':'Arts use creative processes to communicate ideas and cultural experiences through visual art, music, drama, dance, design and craft.',
+'Legal Studies':'Legal studies examines how laws guide society, protect rights and resolve disputes. Study legal principles with care and distinguish legal information from personal opinion.',
+'Industrial Arts':'Industrial arts develops practical design, making and problem-solving skills. Plan carefully, measure accurately, select materials and follow workshop safety procedures.',
+'Kids Learning':'Early learning builds foundations through play, repetition, talk and hands-on practice. Connect counting, letters, shapes and patterns to familiar everyday objects.',
+'Plants':'Plant science explores how plants grow, make food, reproduce and interact with ecosystems. Observe real plants and connect structure to function.',
+'Animals':'Animal studies explores diversity, body features, behaviour, habitats and ecological roles. Respect wildlife and observe animals without disturbing them.',
+'World Maps':'Map skills represent Earth and places using symbols, direction, scale and coordinates. Always read the title, legend, scale and orientation before interpreting a map.'
+};
+const owner=document.createElement('p');owner.textContent='Owned by Peter Junior Wilabat';owner.style.cssText='text-align:center;font-weight:700;margin:14px 0;color:var(--muted,#53677e)';sec.append(owner);
+const oldOpenSubject=openSubject;
+openSubject=function(s){
+ oldOpenSubject(s);
+ const box=document.getElementById('pngLesson');
+ if(!box||box.classList.contains('hidden'))return;
+ const intro=document.createElement('section');intro.className='cc';
+ intro.innerHTML='<h3>Fundamentals: what this subject is about</h3><p></p><h3>How to study this subject</h3><ul><li>Learn the key words and explain them in your own words.</li><li>Study one topic at a time and write a short summary.</li><li>Work through examples step by step; show your reasoning.</li><li>Practise, check your answers and correct mistakes.</li><li>Connect the topic to your home, school or community in PNG.</li></ul><p class="small">Learning outcomes and topic depth vary by grade. Use your teacher’s current syllabus and assessment guidance.</p>';
+ intro.querySelector('p').textContent=foundations[s]||('This subject develops knowledge, practical skills and ways of thinking. Learn its key terms, understand the main ideas, practise applying them and explain how they connect to everyday life in Papua New Guinea.');
+ box.append(intro);
+};
+
 })();
