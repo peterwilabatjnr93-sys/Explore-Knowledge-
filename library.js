@@ -18,6 +18,7 @@ function filterSearch(){
  });
  render(found);
 }
+function search(){filterSearch();document.getElementById("results").scrollIntoView({behavior:"smooth",block:"start"});}
 document.getElementById("q").addEventListener("input",filterSearch);
 const style=document.createElement("style");
 style.textContent=".lesson-art{height:76px;border-radius:12px;background:linear-gradient(135deg,#e8f4ff,#e8f8ef);display:grid;place-items:center;font-size:2.6rem;margin-bottom:10px}.answer{margin-top:12px;padding:10px 12px;background:#f2f6fc;border-left:4px solid #2864dc;border-radius:8px}.topicbar{max-height:250px;overflow:auto;padding:2px 2px 8px}.search input:focus{outline:3px solid #8bb8ff;outline-offset:2px}";
