@@ -6,5 +6,13 @@
   "display": "standalone",
   "background_color": "#f3f6fb",
   "theme_color": "#10233f",
-  "description": "Offline-first learning, mini games and video vault."
+  "description": "Offline-first learning, mini games and video vault.",
+  "icons": [
+    {
+      "src": "./app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
