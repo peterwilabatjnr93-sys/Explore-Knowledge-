@@ -1,0 +1,8 @@
+{
+  "appId": "com.peterwilabat.exploreknowledge",
+  "appName": "Explore Knowledge",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
