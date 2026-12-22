@@ -47,7 +47,7 @@ render();
  gradeWrap.innerHTML='<h2>📚 Explore by school grade</h2><p class="muted">Choose your grade, then open any subject to browse its topics and study guides. These are general learning pathways, not an official PNG Department of Education syllabus.</p><label for="gradeSelect"><b>Select your grade</b></label><br><select id="gradeSelect" style="padding:11px;border:1px solid #cbd7e6;border-radius:10px;margin:8px 0 12px;width:min(100%,280px)">'+Array.from({length:12},(_,i)=>'<option value="'+(i+1)+'">Grade '+(i+1)+'</option>').join("")+'</select><p id="gradeBand" class="muted"></p><p id="gradeInstructions">Choose a subject below to see its learning topics.</p>';
  const learn=document.getElementById("learn");
  const bar=document.getElementById("topics");
- learn.insertBefore(gradeWrap,bar);
+ learn.prepend(gradeWrap);
  const subjectOrder=Object.keys(subjectTaxonomy);
  const gradeSelect=document.getElementById("gradeSelect");
  let selectedGrade=1;
