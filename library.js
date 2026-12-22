@@ -37,3 +37,61 @@ style.textContent=".lesson-art{height:105px;border-radius:12px;background:linear
 document.head.appendChild(style);
 document.getElementById("resultcount").textContent=lessons.length+" learning guides · "+Object.keys(subjectIcons).length+" subject areas";
 render();
+
+
+// Grade-based learning pathways (starter guide; topic groupings are suggestions, not an official syllabus).
+(function(){
+ const gradeWrap=document.createElement("section");
+ gradeWrap.id="grade-pathways";
+ gradeWrap.className="panel";
+ gradeWrap.innerHTML='<h2>Choose your grade</h2><p class="muted">Pick Grade 1–12 to see suggested topics for each subject. The pathways are learning suggestions and are not an official PNG syllabus.</p><label for="gradeSelect"><b>My grade</b></label> <select id="gradeSelect" style="padding:10px;border:1px solid #cbd7e6;border-radius:10px;margin:8px 0 12px;width:min(100%,260px)">'+Array.from({length:12},(_,i)=>'<option value="'+(i+1)+'">Grade '+(i+1)+'</option>').join("")+'</select><p id="gradeBand" class="muted"></p>';
+ const learn=document.getElementById("learn");
+ const bar=document.getElementById("topics");
+ learn.insertBefore(gradeWrap,bar);
+ const subjectOrder=Object.keys(subjectTaxonomy);
+ const gradeSelect=document.getElementById("gradeSelect");
+ let selectedGrade=1;
+ function bandFor(g){return g<=4?0:g<=8?1:2}
+ function topicsFor(subject,g){
+   const all=subjectTaxonomy[subject]||[];
+   const band=bandFor(g);
+   const start=Math.floor(all.length*band/3);
+   const end=band===2?all.length:Math.max(start+1,Math.floor(all.length*(band+1)/3));
+   return all.slice(start,end);
+ }
+ function drawSubjects(){
+   const band=bandFor(selectedGrade);
+   document.getElementById("gradeBand").textContent=band===0?"Foundation pathway · Grades 1–4":band===1?"Developing pathway · Grades 5–8":"Advanced pathway · Grades 9–12";
+   bar.innerHTML=subjectOrder.map(subject=>{
+     const icon=subjectIcons[subject]||"📘";
+     const topics=topicsFor(subject,selectedGrade);
+     return '<div class="topic subject-pathway"><button class="subject-open" onclick="filterTopic('+JSON.stringify(subject)+')"><span>'+icon+'</span>'+esc(subject)+'</button><div class="grade-topic-list">'+topics.map(t=>'<button class="grade-topic" onclick="gradeTopicSearch('+JSON.stringify(t)+')">'+esc(t)+'</button>').join("")+'</div></div>';
+   }).join("");
+ }
+ window.gradeTopicSearch=function(topic){
+   document.getElementById("q").value=topic;
+   filterSearch();
+   document.getElementById("results").scrollIntoView({behavior:"smooth",block:"start"});
+ };
+ gradeSelect.addEventListener("change",()=>{selectedGrade=Number(gradeSelect.value)||1;drawSubjects();});
+ const oldFilterTopic=window.filterTopic;
+ window.filterTopic=function(topic){
+   document.getElementById("q").value=topic;
+   render(lessons.filter(l=>l[0]===topic));
+   document.getElementById("results").scrollIntoView({behavior:"smooth",block:"start"});
+ };
+ window.filterSearch=function(){
+   const raw=document.getElementById("q").value.trim().toLowerCase();
+   const words=raw.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").split(/\s+/).filter(Boolean);
+   const found=!words.length?lessons:lessons.filter(l=>{
+     const hay=l.join(" ").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ");
+     return words.every(w=>hay.includes(w));
+   });
+   render(found);
+ };
+ window.search=function(){filterSearch();document.getElementById("results").scrollIntoView({behavior:"smooth",block:"start"});};
+ drawSubjects();
+ const style=document.createElement("style");
+ style.textContent=".subject-pathway{padding:12px;min-width:0}.subject-open{border:0;background:transparent;color:#203956;font:inherit;font-weight:800;text-align:left;cursor:pointer;padding:0;width:100%}.subject-open span{display:block;font-size:1.6rem}.grade-topic-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}.grade-topic{border:1px solid #d7e2ef;background:#f5f8fc;color:#36506e;border-radius:999px;padding:5px 8px;font:inherit;font-size:.78rem;cursor:pointer}.grade-topic:active,.subject-open:active{opacity:.65}#grade-pathways{margin:18px 0}";
+ document.head.appendChild(style);
+})();
