@@ -54,6 +54,21 @@ jobs:
           p.write_text(s)
           print("Configured targetSdkVersion 32; Capacitor minimum SDK retained.")
           PY
+      - name: Add Maven Central mirror
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          mirror = 'maven { url "https://maven-central.storage-download.googleapis.com/maven2" }'
+          for name in ("android/settings.gradle", "android/build.gradle"):
+              p = Path(name)
+              if not p.exists():
+                  continue
+              s = p.read_text()
+              if mirror not in s and "mavenCentral()" in s:
+                  s = s.replace("mavenCentral()", mirror + "\\n            mavenCentral()")
+                  p.write_text(s)
+                  print(f"Added Google-hosted Maven Central mirror to {name}")
+          PY
       - name: Build and verify APK
         run: |
           cd android
