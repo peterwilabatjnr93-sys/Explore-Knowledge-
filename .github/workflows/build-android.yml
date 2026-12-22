@@ -65,7 +65,7 @@ jobs:
                   continue
               s = p.read_text()
               if mirror not in s and "mavenCentral()" in s:
-                  s = s.replace("mavenCentral()", mirror + "\\n            mavenCentral()")
+                  s = s.replace("mavenCentral()", mirror + "\n            mavenCentral()")
                   p.write_text(s)
                   print(f"Added Google-hosted Maven Central mirror to {name}")
           PY
