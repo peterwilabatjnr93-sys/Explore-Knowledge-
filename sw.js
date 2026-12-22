@@ -1,4 +1,4 @@
-const CACHE='explore-knowledge-v14';
+const CACHE='explore-knowledge-v15';
 const FILES=['./','./index.html','./manifest.webmanifest','./app-icon.svg','./library.js','./png-curriculum.js'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting()));
@@ -8,11 +8,20 @@ self.addEventListener('activate',event=>{
 });
 self.addEventListener('fetch',event=>{
  if(event.request.method!=='GET'||new URL(event.request.url).origin!==location.origin)return;
- event.respondWith((/\\.(?:html|js)$/.test(new URL(event.request.url).pathname)?fetch(event.request).then(response=>{if(response&&response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy));}return response;}).catch(()=>caches.match(event.request)):caches.match(event.request).then(cached=>{
-  if(cached)return cached;
-  return fetch(event.request).then(response=>{
+ const path=new URL(event.request.url).pathname;
+ const appFile=path.endsWith('.html')||path.endsWith('.js');
+ if(appFile){
+  event.respondWith(fetch(event.request).then(response=>{
    if(response&&response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy));}
    return response;
-  }).catch(()=>caches.match('./index.html'));
- }));
+  }).catch(()=>caches.match(event.request).then(cached=>cached||caches.match('./index.html'))));
+ }else{
+  event.respondWith(caches.match(event.request).then(cached=>{
+   if(cached)return cached;
+   return fetch(event.request).then(response=>{
+    if(response&&response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy));}
+    return response;
+   }).catch(()=>caches.match('./index.html'));
+  }));
+ }
 });
